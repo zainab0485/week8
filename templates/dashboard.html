@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Threat Intelligence Dashboard</title>
+<style>
+       body {
+           font-family: Arial;
+           background: #f4f6f8;
+           padding: 20px;
+       }
+
+       h1 {
+           color: #222;
+       }
+
+       .cards {
+           display: flex;
+           gap: 20px;
+           margin-bottom: 25px;
+       }
+
+       .card {
+           background: white;
+           padding: 18px;
+           border-radius: 10px;
+           width: 180px;
+           box-shadow: 0 2px 8px #ccc;
+           font-weight: bold;
+       }
+
+       table {
+           width: 100%;
+           border-collapse: collapse;
+           background: white;
+           box-shadow: 0 2px 8px #ccc;
+       }
+
+       th, td {
+           padding: 10px;
+           border: 1px solid #ddd;
+           text-align: center;
+       }
+
+       th {
+           background: #222;
+           color: white;
+       }
+
+       .Suspicious {
+           color: red;
+           font-weight: bold;
+       }
+
+       .Normal {
+           color: green;
+           font-weight: bold;
+       }
+
+       .High {
+           color: red;
+           font-weight: bold;
+       }
+
+       .Medium {
+           color: orange;
+           font-weight: bold;
+       }
+
+       .Low {
+           color: green;
+           font-weight: bold;
+       }
+</style>
+</head>
+
+<body>
+
+<h1>Threat Intelligence Dashboard</h1>
+
+<div class="cards">
+<div class="card">Total Logs: {{ total_logs }}</div>
+<div class="card">Normal: {{ normal_count }}</div>
+<div class="card">Suspicious: {{ suspicious_count }}</div>
+</div>
+
+<h2>Detected Network Activities</h2>
+
+<table>
+<tr>
+<th>Time</th>
+<th>IP</th>
+<th>User</th>
+<th>Failed Logins</th>
+<th>Requests</th>
+<th>Result</th>
+<th>Anomaly Score</th>
+<th>Threat Level</th>
+<th>Alert Message</th>
+</tr>
+
+   {% for log in latest_logs %}
+<tr>
+<td>{{ log.timestamp }}</td>
+<td>{{ log.ip }}</td>
+<td>{{ log.user }}</td>
+<td>{{ log.failed_logins }}</td>
+<td>{{ log.request_count }}</td>
+<td class="{{ log.result }}">{{ log.result }}</td>
+<td>{{ log.anomaly_score }}</td>
+<td class="{{ log.threat_level }}">{{ log.threat_level }}</td>
+<td>{{ log.alert_message }}</td>
+</tr>
+   {% endfor %}
+</table>
+
+</body>
+</html>
